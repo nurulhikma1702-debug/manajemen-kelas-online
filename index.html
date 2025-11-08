@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EduClass — Manajemen Kelas Online</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="brand">EduClass</div>
+
+    <nav class="topnav" aria-label="Primary">
+      <a href="#home" class="nav-link">Beranda</a>
+      <a href="#about" class="nav-link">Tentang</a>
+      <a href="#contact" class="nav-link">Kontak</a>
+      <a href="#login" id="nav-login" class="nav-link">Login</a>
+      <a href="#register" id="nav-register" class="nav-link">Daftar</a>
+    </nav>
+
+    <div class="profile-area hidden" id="profile-area" title="Profil pengguna">
+      <img id="avatar-img" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=7f7b9d8b209f0b0a7aa7b3fe0a6b9c42" alt="avatar" class="avatar">
+      <button id="profile-btn" class="btn-ghost small">Nama</button>
+
+      <div class="profile-menu hidden" id="profile-menu">
+        <div class="pm-header">
+          <img id="avatar-menu" src="" alt="avatar small" class="avatar-sm">
+          <div>
+            <div id="pm-name" class="pm-name">Nama</div>
+            <div id="pm-role" class="pm-role muted">Role</div>
+          </div>
+        </div>
+        <hr>
+        <a href="#dashboard" class="pm-link">Dashboard</a>
+        <a href="#profile" class="pm-link">Edit Profil</a>
+        <button id="logout" class="pm-logout">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- THEME TOGGLE -->
+  <button id="theme-toggle" class="theme-toggle" title="Ubah tema">🌓</button>
+
+  <!-- SECTIONS (single HTML, SPA-like with hash navigation) -->
+  <main id="main">
+
+    <!-- HOME / BANNER -->
+    <section id="home" class="page active">
+      <div class="banner">
+        <!-- Foto nyata dari Unsplash (bebas hotlink) -->
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=1d3f0d9b2b1e4f9a1c7b6e9f5f3c2bda" alt="Banner kelas" class="banner-img">
+        <div class="banner-legend">
+          <h1>Manajemen Kelas Online</h1>
+          <p class="lead">Akses materi, kumpulkan tugas, dan berdiskusi — semua di satu tempat.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#register">Daftar Gratis</a>
+            <a class="btn ghost" href="#dashboard">Coba Demo</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <section class="intro">
+          <h2>Tentang Aplikasi</h2>
+          <p>Platform berbasis web yang membantu dosen & mahasiswa mengelola kegiatan perkuliahan secara digital. Dirancang responsif, elegan, dan mudah digunakan.</p>
+
+          <div class="cards">
+            <article class="card">
+              <h3>Materi Terstruktur</h3>
+              <p>Upload ringkasan, link, dan berkas yang mudah diakses mahasiswa.</p>
+            </article>
+            <article class="card">
+              <h3>Pengumpulan Tugas</h3>
+              <p>Mahasiswa dapat mengumpulkan tugas, dosen dapat memberikan umpan balik.</p>
+            </article>
+            <article class="card">
+              <h3>Forum Diskusi</h3>
+              <p>Forum kelas sederhana untuk tanya jawab dan kolaborasi.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="page">
+      <div class="container">
+        <h2>Tentang Aplikasi</h2>
+        <p>Deskripsi lengkap ...</p>
+        <h3>Tujuan</h3>
+        <ul>
+          <li>Memudahkan dosen mengelola kelas</li>
+          <li>Memudahkan mahasiswa mengakses materi</li>
+          <li>Meningkatkan efektivitas komunikasi</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="page">
+      <div class="container narrow">
+        <h2>Kontak</h2>
+        <p>Hubungi tim support jika perlu bantuan.</p>
+        <form id="contact-form" class="card">
+          <input id="contact-name" placeholder="Nama" required>
+          <input id="contact-email" placeholder="Email" type="email" required>
+          <textarea id="contact-message" rows="5" placeholder="Pesan..." required></textarea>
+          <button class="btn" type="submit">Kirim Pesan</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- LOGIN -->
+    <section id="login" class="page">
+      <div class="container narrow">
+        <h2>Masuk</h2>
+        <form id="login-form" class="card">
+          <input id="login-email" type="email" placeholder="Email" required>
+          <input id="login-password" type="password" placeholder="Password" required>
+          <div class="form-row">
+            <label><input id="remember" type="checkbox"> Ingat saya</label>
+            <a href="#" class="muted small">Lupa password?</a>
+          </div>
+          <button class="btn" type="submit">Masuk</button>
+          <p class="muted">Belum punya akun? <a href="#register">Daftar</a></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- REGISTER -->
+    <section id="register" class="page">
+      <div class="container narrow">
+        <h2>Daftar</h2>
+        <form id="register-form" class="card">
+          <input id="reg-name" placeholder="Nama lengkap" required>
+          <input id="reg-email" type="email" placeholder="Email" required>
+          <input id="reg-password" type="password" placeholder="Password" required>
+          <select id="reg-role" required>
+            <option value="">Pilih Role</option>
+            <option value="mahasiswa">Mahasiswa</option>
+            <option value="dosen">Dosen</option>
+          </select>
+          <label class="muted small">Upload avatar (opsional)</label>
+          <input id="reg-avatar" type="file" accept="image/*">
+          <button class="btn" type="submit">Buat Akun</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page">
+      <div class="container">
+        <div class="dashboard-grid">
+          <aside class="dash-left card">
+            <h3 id="welcome">Halo, Pengguna</h3>
+            <div class="dash-links">
+              <a class="dash-link" href="#materi-section">Materi</a>
+              <a class="dash-link" href="#tugas-section">Tugas</a>
+              <a class="dash-link" href="#forum-section">Forum</a>
+              <a class="dash-link" href="#notifikasi-section">Notifikasi</a>
+            </div>
+          </aside>
+
+          <section class="dash-main">
+            <!-- Materi -->
+            <div id="materi-section" class="dash-panel card">
+              <div class="panel-head">
+                <h3>Materi</h3>
+                <div>
+                  <button class="btn small" id="add-materi-btn">Tambah Materi</button>
+                </div>
+              </div>
+              <ul id="materi-list" class="list"></ul>
+            </div>
+
+            <!-- Tugas -->
+            <div id="tugas-section" class="dash-panel card">
+              <div class="panel-head">
+                <h3>Tugas</h3>
+                <div><button class="btn small" id="add-tugas-btn">Buat Tugas</button></div>
+              </div>
+              <ul id="tugas-list" class="list"></ul>
+            </div>
+
+            <!-- Forum -->
+            <div id="forum-section" class="dash-panel card">
+              <h3>Forum Chat</h3>
+              <div id="chat-box" class="chat-box"></div>
+              <div class="chat-controls">
+                <input id="chat-input" placeholder="Ketik pesan..." />
+                <button class="btn" id="send-chat">Kirim</button>
+              </div>
+            </div>
+
+            <!-- Notifications -->
+            <div id="notifikasi-section" class="dash-panel card">
+              <h3>Notifikasi</h3>
+              <ul id="notif-list" class="list"></ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE EDIT -->
+    <section id="profile" class="page">
+      <div class="container narrow">
+        <h2>Profil Saya</h2>
+        <form id="profile-form" class="card">
+          <img id="profile-preview" src="" alt="avatar preview" class="avatar-lg">
+          <input id="profile-name" placeholder="Nama lengkap">
+          <input id="profile-email" placeholder="Email" disabled>
+          <select id="profile-role"><option value="mahasiswa">Mahasiswa</option><option value="dosen">Dosen</option></select>
+          <input id="profile-avatar" type="file" accept="image/*">
+          <button class="btn" id="save-profile">Simpan Profil</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year"></span> EduClass — Semua hak dilindungi.</div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
